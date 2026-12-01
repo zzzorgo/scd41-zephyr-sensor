@@ -8,7 +8,23 @@
 #include <zephyr/bluetooth/gap.h>
 #include <zephyr/bluetooth/hci.h>
 
+enum advertising_mode {
+	ADVERTISING_MODE_NORMAL,
+	ADVERTISING_MODE_CALIBRATING,
+	ADVERTISING_MODE_CALIBRATION_OK,
+	ADVERTISING_MODE_CALIBRATION_FAILED,
+	ADVERTISING_MODE_BOOT_ERROR,
+};
+
 int prepare_bluetooth_advertising(struct bt_le_ext_adv **full_advertisement);
+int prepare_bluetooth_advertising_mode(
+	struct bt_le_ext_adv **full_advertisement,
+	enum advertising_mode mode
+);
+int set_advertising_mode(
+	struct bt_le_ext_adv **full_advertisement,
+	enum advertising_mode mode
+);
 
 int update_service_data(
 	struct bt_le_ext_adv **full_advertisement,
